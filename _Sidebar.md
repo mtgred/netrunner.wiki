@@ -10,5 +10,6 @@
 * [Reagent Implementation](https://github.com/mtgred/netrunner/wiki/Reagent-Implementation)
 * [[Game State API]]
 * [[Prompt and Message Style Guide]]
+* [[Local Development with Custom Cards]]
 
 **[[Progress Reports]]**
