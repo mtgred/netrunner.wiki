@@ -1,9 +1,11 @@
 # Style/Implementation guide
 
 **Table of Contents**
-1. [req vs. NCIGS](#req-vs-no-change-in-game-state)
-2. [using the changed? macro](#using-the-changed-macro)
-3. [first-event in a readable way](#ensuring-first-event-in-a-readable-way)
+1. [Using req vs. NCIGS](#req-vs-no-change-in-game-state)
+2. [Using the changed? macro](#using-the-changed-macro)
+3. [Writing first-event in a readable way](#ensuring-first-event-in-a-readable-way)
+4. [Writing unit tests for ice](#writing-unit-tests-for-ice)
+4. [Writing unit tests for icebreakers](#writing-unit-tests-for-icebreakers)
 
 ## req vs no-change-in-game-state
 
@@ -99,4 +101,92 @@ Here's Hyoubu right now:
 {:event :corp-reveal
  :req (req (letfn [(valid-ctx? [[{:keys [cards] :as ctx}]] (pos? (count cards)))]
              (and (valid-ctx? [context])
+```
+
+## Writing unit tests for ice
+I've put a lot of work into making unit tests for ice really easy and readable.
+
+Observe:
+1) Encounter a Toll Booth and pay 3 Credits
+```Clojure
+(deftest encounter-toll-booth
+  (do-game 
+    (run-and-encounter-ice-test "Tollbooth")
+    (is (and (= 2 (:credit (get-runner)))
+             (no-prompt? state :runner)
+             run)
+        "Runner paid 3, run did not end")))
+```
+
+2) Encounter a Toll Booth but you can't pay
+```Clojure
+(deftest encounter-toll-booth
+  (do-game 
+    (run-and-encounter-ice-test "Tollbooth" {:runner {:credits 2}})
+    (is (and (= 2 (:credit (get-runner)))
+             (no-prompt? state :runner)
+             (not run))
+        "Runner paid 0, run did not end")))
+```
+
+3) Encounter a Toll Booth but you use penumbral toolkit - when you can, and when you can't afford to pay normally
+```Clojure
+(deftest encounter-toll-booth
+  (doseq [creds [0 3 5 7]]
+    (do-game 
+      (run-and-encounter-ice-test "Tollbooth" {:runner {:credits 0}} {:rig ["Penumbral Toolkit"]})
+      (dotimes [n 3] (click-card state :runner "Penumbral Toolkit"))
+      (is (and (= credits (:credit (get-runner)))
+               (no-prompt? state :runner)
+               run))
+          "Runner paid 3 from toolkit, run did not end"))))
+```
+
+4) Test a specific ice subroutine
+(deftest trebuchet-trashes-programs
+  (do-game
+    (subroutine-test "Trebuchet" 0 nil {:rig ["Rezeki"]})
+    (is (get-program state 0) "Rezeki installed")
+    (click-card state :corp "Rezeki")
+    (is (not (get-program state 0)) "Rezeki is not installed")
+    (is (= "Rezeki" (->> @state :runner :discard first :title)) "Rezeki in trash")))
+
+## Writing unit tests for icebreakers
+
+Likewise, I put a lot of work into providing an easy way to unit test (most) icebreakers.
+This is testing (primarily) that:
+* the numbers do what they say on the card (you can write a test straight from the card text)
+* this can set the threat level if required
+* this checks the subtypes that get broken
+* if counters modify the strength of the card, this gets tested too
+
+1) Buzzsaw
+```Clojure
+(deftest buzzsaw-automated-test
+  (basic-program-test {:name "Buzzsaw"
+                       :boost {:ab 1 :amount 1 :cost 3}
+                       :break {:ab 0 :amount 2 :cost 1 :type "Code Gate"}}))
+```
+
+2) Darwin
+```Clojure
+(deftest darwin-automated-test
+  (basic-program-test {:name "Darwin"
+                       :counters-modify-strength {:type :virus}
+                       :break {:ab 0 :amount 1 :cost 2 :type "All"}}))
+```
+
+3) Mimic (a fixed strength breaker)
+```Clojure
+(deftest mimic-automated-test
+  (basic-program-test {:name "Mimic"
+                       :break {:ab 0 :amount 1 :cost 1 :type "Sentry"}}))
+```
+
+4) Lustig (a simple case)
+```Clojure
+(deftest lustig-automated-test
+  (basic-program-test {:name "Lustig"
+                       :break {:ab 0 :amount 1 :cost 1 :type "Sentry"}
+                       :boost {:ab 1 :amount 5 :cost 3}}))
 ```
