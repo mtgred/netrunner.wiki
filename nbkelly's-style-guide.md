@@ -1,7 +1,9 @@
-# style/implementation guide
+# Style/Implementation guide
 
- Table of Contents
+**Table of Contents**
 1. [req vs. NCIGS](#req-vs-no-change-in-game-state)
+2. [using the changed? macro](#using-the-changed-macro)
+3. [first-event in a readable way](#ensuring-first-event-in-a-readable-way)
 
 ## req vs no-change-in-game-state
 
@@ -76,3 +78,25 @@ You can make your text editor indent these nicely as if they were any other macr
 ```
 ### Everything else
 You should be able to find a way to add this pattern to your linter: `{:style/indent [1 [[:defn]] :form]}`
+
+
+## Ensuring 'first-event' in a readable way
+I like this particular pattern because (I think) it's pretty readable, and it doesn't require a lot of code duplication.
+
+```Clojure
+(letfn [(valid-ctx? [[ctx]] (whatever-set-of-preds-works ctx))]
+  (and (valid-ctx? [context]) 
+       (first-event state side :whatever-event valid-ctx?)))
+```
+
+If you don't want to box context, you can just pass in `targets` instead (context is the first arg of targets).
+
+Additionally, you can destructure ctx like `(valid-ctx? [[{:keys [relevant-key other-relevant-key]}]]`, to make it even easier to read/write.
+
+Here's Hyoubu right now:
+
+```Clojure
+{:event :corp-reveal
+ :req (req (letfn [(valid-ctx? [[{:keys [cards] :as ctx}]] (pos? (count cards)))]
+             (and (valid-ctx? [context])
+```
