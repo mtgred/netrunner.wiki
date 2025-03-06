@@ -143,6 +143,7 @@ Observe:
 ```
 
 4) Test a specific ice subroutine
+```Clojure
 (deftest trebuchet-trashes-programs
   (do-game
     (subroutine-test "Trebuchet" 0 nil {:rig ["Rezeki"]})
@@ -150,6 +151,7 @@ Observe:
     (click-card state :corp "Rezeki")
     (is (not (get-program state 0)) "Rezeki is not installed")
     (is (= "Rezeki" (->> @state :runner :discard first :title)) "Rezeki in trash")))
+```
 
 ## Writing unit tests for icebreakers
 
