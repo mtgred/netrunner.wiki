@@ -153,6 +153,16 @@ Observe:
     (is (= "Rezeki" (->> @state :runner :discard first :title)) "Rezeki in trash")))
 ```
 
+5) Testing arbitrary end-the-run subroutines
+```Clojure
+(deftest ice-wall-etr-test (do-game (new-game (etr-sub "Ice Wall" 0))))
+```
+
+6) Testing arbitrary damage subroutines
+```Clojure
+(deftest neural-katana-does-3-damage-sub (do-game (new-game (does-damage-sub "Neural Katana" 0 3))))
+```
+
 ## Writing unit tests for icebreakers
 
 Likewise, I put a lot of work into providing an easy way to unit test (most) icebreakers.
