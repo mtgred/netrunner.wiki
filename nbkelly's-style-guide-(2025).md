@@ -2,10 +2,11 @@
 
 **Table of Contents**
 1. [Using req vs. NCIGS](#req-vs-no-change-in-game-state)
-2. [Using the changed? macro](#using-the-changed-macro)
-3. [Writing first-event in a readable way](#ensuring-first-event-in-a-readable-way)
-4. [Writing unit tests for ice](#writing-unit-tests-for-ice)
-4. [Writing unit tests for icebreakers](#writing-unit-tests-for-icebreakers)
+2. [in-hand? vs in-hand*?](#in-hand-vs-in-hand)
+3. [Using the changed? macro](#using-the-changed-macro)
+4. [Writing first-event in a readable way](#ensuring-first-event-in-a-readable-way)
+5. [Writing unit tests for ice](#writing-unit-tests-for-ice)
+6. [Writing unit tests for icebreakers](#writing-unit-tests-for-icebreakers)
 
 ## req vs no-change-in-game-state
 
@@ -57,6 +58,28 @@
 ```
 > kelly spends [click] and pays 0 [credits] to play Economic Warfare.<br>
 > kelly uses Economic Warfare to do nothing.
+
+## `in-hand?` vs `in-hand*?`
+As of the release of elevation, there is at least one card which allows hosted cards to be played *as if they were in hand*.
+
+For this, you can use the fn `(in-hand*? [state target])`, and to get the set of all cards that *could be in hand*, you can use the fn `(all-cards-in-hand* [state side])`.
+
+An example with **Modded**:
+```Clojure
+(defcard "Modded"
+  {:on-play
+   {:prompt "Choose a program or piece of hardware to install"
+    :change-in-game-state {:req (req (seq (all-cards-in-hand* state :runner)))}
+    :choices {:req (req (and (or (hardware? target)
+                                 (program? target))
+                             (in-hand*? state target)
+                             (can-pay? state side (assoc eid :source card :source-type :runner-install) target nil
+                                       [(->c :credit (install-cost state side target {:cost-bonus -3}))])))}
+    :async true
+    :effect (effect (runner-install (assoc eid :source card :source-type :runner-install) target {:cost-bonus -3
+                                                                                                  :msg-keys {:install-source card
+                                                                                                             :display-origin true}}))}})
+```
 
 ## Using the `changed?` macro
 In unit tests, you can check if a value changes by doing:
