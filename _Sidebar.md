@@ -11,6 +11,6 @@
 * [[Game State API]]
 * [[Prompt and Message Style Guide]]
 * [[Local Development with Custom Cards]]
-* [nbkelly's style+impl guide](https://github.com/mtgred/netrunner/wiki/nbkelly's-style-guide)
+* [nbkelly's style+impl guide (2025)](https://github.com/mtgred/netrunner/wiki/nbkelly's-style-guide)
 
 **[[Progress Reports]]**
