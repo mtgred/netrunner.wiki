@@ -3,10 +3,11 @@
 **Table of Contents**
 1. [Using req vs. NCIGS](#req-vs-no-change-in-game-state)
 2. [in-hand? vs in-hand*?](#in-hand-vs-in-hand)
-3. [Using the changed? macro](#using-the-changed-macro)
-4. [Writing first-event in a readable way](#ensuring-first-event-in-a-readable-way)
-5. [Writing unit tests for ice](#writing-unit-tests-for-ice)
-6. [Writing unit tests for icebreakers](#writing-unit-tests-for-icebreakers)
+3. [Card-type specific helpers](#card-type-specific-helpers]
+4. [Using the changed? macro](#using-the-changed-macro)
+5. [Writing first-event in a readable way](#ensuring-first-event-in-a-readable-way)
+6. [Writing unit tests for ice](#writing-unit-tests-for-ice)
+7. [Writing unit tests for icebreakers](#writing-unit-tests-for-icebreakers)
 
 ## req vs no-change-in-game-state
 
@@ -80,6 +81,16 @@ An example with **Modded**:
                                                                                                   :msg-keys {:install-source card
                                                                                                              :display-origin true}}))}})
 ```
+
+## Card-type specific helpers
+I put some work into making certain card types with repeated patterns easy to implement.
+
+These are:
+1) `auto-icebreaker` - anything which breaks ice, even if it's not actually an icebreaker. There are a few tricks here:
+  * If it has multiple break abilities, then you can use `:auto-break-sort` to specify which one should be preferred
+  * if it has an X-cost break ability, you can specify `:auto-break-creds-per-sub x` to specify the ratio is breaks at for calculations
+2) `trojan` - trojan cards (even if they aren't actually trojans, it will still work if they get hosted on ice). This will require them to be installed on an ice. For cards like egret, you can do:
+  * `(trojan {:rezzed true} cdef` to specify they must be installed on a rezzed ice.
 
 ## Using the `changed?` macro
 In unit tests, you can check if a value changes by doing:
