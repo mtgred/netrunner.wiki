@@ -3,7 +3,7 @@
 **Table of Contents**
 1. [Using req vs. NCIGS](#req-vs-no-change-in-game-state)
 2. [in-hand? vs in-hand*?](#in-hand-vs-in-hand)
-3. [Card-type specific helpers](#card-type-specific-helpers]
+3. [Card-type specific helpers](#card-type-specific-helpers)
 4. [Using the changed? macro](#using-the-changed-macro)
 5. [Writing first-event in a readable way](#ensuring-first-event-in-a-readable-way)
 6. [Writing unit tests for ice](#writing-unit-tests-for-ice)
