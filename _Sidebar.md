@@ -5,7 +5,6 @@
 * [[Tips and Tricks|Development Tips and Tricks]]
 * [[Abilities]]
 * [[Event hooks]]
-* [[Card definitions]]
 * [[Writing Tests|Tests]]
 * [Reagent Implementation](https://github.com/mtgred/netrunner/wiki/Reagent-Implementation)
 * [[Game State API]]
