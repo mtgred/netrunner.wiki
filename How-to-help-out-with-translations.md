@@ -1,4 +1,4 @@
-We don't (currently) have any specifically streamlined tools for translations, so most of this will have to be done manually.
+We don't (currently) have any specifically streamlined tools for translations, so most of this will have to be done manually. You should have a strong command of both english, and the language you want to translate to, and a slightly higher than basic level of technical proficiency.
 
 ## Getting Started
 You will need to set up a local instance of jinteki. You can do this by following the instructions on the front page.
@@ -24,3 +24,11 @@ Currently, we have support for the following languages:
 | Russian | `ru.ftl`
 | Simplified Chinese |`zh-simp.ftl`
 | Traditional Chinese |`zh-trad.ftl`
+
+If you want a language added, have a chat and we can probably do that.
+
+## Fluent format
+https://projectfluent.org/fluent/guide/index.html
+
+Have a read through this: https://projectfluent.org/fluent/guide/index.html 
+Have a play around with the fluent playground here: https://projectfluent.org/play/
