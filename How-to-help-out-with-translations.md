@@ -32,3 +32,13 @@ https://projectfluent.org/fluent/guide/index.html
 
 Have a read through this: https://projectfluent.org/fluent/guide/index.html 
 Have a play around with the fluent playground here: https://projectfluent.org/play/
+
+## Special Markup
+In some instances, we need to render icons in text, including translated text.
+These are usually things like the credit or click symbols, but can include faction logos, all the game icons, etc. 99% of the time, if you need to do this, the english translation for that blob will have that already, so you can just copy it from there.
+
+A few examples: 
+* `[Credits]` -> credit
+* `[Click]` -> click
+* `[Adam]` -> Adam's logo
+* `[Criminal]` -> Criminal logo
