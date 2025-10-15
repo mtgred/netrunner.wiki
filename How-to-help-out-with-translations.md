@@ -53,3 +53,19 @@ Here's an example:
 This translation is correct (I think), but it does not fit within the UI. It's possible that the french could just get away with "Deck Corpo", or instead drop the word "deck" and get something that fits nicely. 
 * In some cases, you may opt to change our css or layout rules if that works nicer. If you have the aptitude to do that, and believe it's a better change, then feel free to do so.
 * You may also pick things that are different, but have the same spirit and will be understood in the same way - ie "create corp deck" instead of "new corp deck" if that text happened to fit better.
+
+## Use the helper userscript
+I've designed a userscript to help out with translating.
+You can install it here (it wont work until the patch around the end of October, 2025): https://greasyfork.org/en/scripts/552721-translation-helper
+
+If you install this script, then (while it is active) it will highlight all text which does not have a translation for the target language.
+
+See here for an example.
+
+<img width="888" height="832" alt="highlight" src="https://github.com/user-attachments/assets/77f258e8-4887-4c35-be02-4164dbfd55a8" />
+
+Then, if you alt+click on one of these, it will open up ftl playground with the translation key, any relevant parameters loaded, and the english reference for you to work off.
+
+You can play around here and make sure you have something with valid syntax.
+
+Then, either manually edit the dom node or paste what you have into your working ftl file and ensure that it looks good/doesn't break any formatting.
