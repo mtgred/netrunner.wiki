@@ -42,3 +42,14 @@ A few examples:
 * `[Click]` -> click
 * `[Adam]` -> Adam's logo
 * `[Criminal]` -> Criminal logo
+
+## Correctness vs. Site Fit
+Note that in some cases, even if a translation is technically correct, it will not fit within the UI. If possible, test out your translations and check that they fit before submitting them. This can be either manually, editing the nodes via your web-browser, or by adjusting the ftl files and checking on a local instance.
+
+Here's an example:
+
+<img width="434" height="113" alt="correct" src="https://github.com/user-attachments/assets/412dd0b2-52a9-4df2-bc62-31908692573e" />
+
+This translation is correct (I think), but it does not fit within the UI. It's possible that the french could just get away with "Deck Corpo", or instead drop the word "deck" and get something that fits nicely. 
+* In some cases, you may opt to change our css or layout rules if that works nicer. If you have the aptitude to do that, and believe it's a better change, then feel free to do so.
+* You may also pick things that are different, but have the same spirit and will be understood in the same way - ie "create corp deck" instead of "new corp deck" if that text happened to fit better.
