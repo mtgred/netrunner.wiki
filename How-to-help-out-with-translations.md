@@ -1,5 +1,8 @@
 We don't (currently) have any specifically streamlined tools for translations, so most of this will have to be done manually. You should have a strong command of both english, and the language you want to translate to, and a slightly higher than basic level of technical proficiency.
 
+## Disclaimer
+Both Netrunner itself, and Jinteki.net are constantly evolving. Sometimes translations will get out of date, ui elements will change (facilitating the need to update a few translations), or new features will be added. We don't expect you to treat this like a job, or to perpetually keep it up to date. Have fun, do what you like, and try not to stress about it.
+
 ## Getting Started
 You will need to set up a local instance of jinteki. You can do this by following the instructions on the front page.
 
