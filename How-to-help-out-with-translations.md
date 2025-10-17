@@ -46,6 +46,13 @@ A few examples:
 * `[Adam]` -> Adam's logo
 * `[Criminal]` -> Criminal logo
 
+## Metatranslation
+In some special cases (ie, when a url gets mixed into a sentence), we need to go a little bit beyond plain Fluent. 
+* In these cases, hiccup is passed in to be composited after the translation is done
+* Placeholders within the translation will get replaced
+* The placeholders will be in square brackets, like `[email]` or `[link]`. These are distinct from the substitutions fluent itself uses, and fluent does not know they exist.
+* See the landing page for examples of where this is used. Look at keys `landing_jinteki-is-free`, `landing_report-here` for usage, and optionally look at `landing.cljs` and `tr-element-with-embedded-content` in `translations.cljs` if you want a little more context/insight into how this works.
+
 ## Correctness vs. Site Fit
 Note that in some cases, even if a translation is technically correct, it will not fit within the UI. If possible, test out your translations and check that they fit before submitting them. This can be either manually, editing the nodes via your web-browser, or by adjusting the ftl files and checking on a local instance.
 
