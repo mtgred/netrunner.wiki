@@ -79,3 +79,16 @@ Then, if you alt+click on one of these, it will open up ftl playground with the 
 You can play around here and make sure you have something with valid syntax.
 
 Then, either manually edit the dom node or paste what you have into your working ftl file and ensure that it looks good/doesn't break any formatting.
+
+For a video walkthrough, see: https://www.youtube.com/watch?v=DHXdAQPZ_3M
+
+So the workflow is:
+1) Open desired page
+2) Alt+click on an element in a purple box. FTL Playground opens with that translation string, any relevant values, and the english reference if there is one
+3) Figure out the correct translation (exercise left to reader)
+4) (Optional) If the translated text differs in size significantly, or is in a button, you can double-check it does not break the formatting by editing the HTML directly to test. `F12 -> Element Picker -> Click the area -> Adjust the text.`
+5) Paste the completed translation into the relevant FTL file.
+6) Every 5-10 translations, or if you complete translating a page, double-check everything works. Run `(jinteki.i18n/load-dictionary! "public/i18n")` in the repl. This is the only command you should ever need to run. Refresh. Check everything looks as you expect and that nothing is broken.
+7) You can press f12 and double-check your browser console for failures, if things are not as you expect.
+
+Once you have a significant amount done (ie a page, a language, correction of existing content, even just fixing a single typo if you like, etc), then submit a pull request with your changes.
