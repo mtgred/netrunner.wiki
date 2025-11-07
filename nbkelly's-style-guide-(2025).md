@@ -8,6 +8,7 @@
 5. [Writing first-event in a readable way](#ensuring-first-event-in-a-readable-way)
 6. [Writing unit tests for ice](#writing-unit-tests-for-ice)
 7. [Writing unit tests for icebreakers](#writing-unit-tests-for-icebreakers)
+8. [Making unit tests concise](#making-unit-tests-concise)
 
 ## req vs no-change-in-game-state
 
@@ -236,3 +237,52 @@ This is testing (primarily) that:
                        :break {:ab 0 :amount 1 :cost 1 :type "Sentry"}
                        :boost {:ab 1 :amount 5 :cost 3}}))
 ```
+
+## Making Unit Tests Concise
+Unit tests can end up being really verbose, because the cost of writing a line is often a lot more than just clicking a card and a prompt.
+
+I'm going to use the cards Hush, Modded, Hayley Kaplan, dirty laundry and Botulus as examples here. This isn't intended to say "you should always do this", but more just to demonstrate the available options.
+
+The setup:
+```Clojure
+(do-game
+  (new-game {:runner {:id "Hayley Kaplan: Universal Scholar" :hand ["Hush", "Botulus", "Modded" "Dirty Laundry"]}
+             :corp {:hand ["Hammer"]}})
+  (play-from-hand state :corp "Hammer" "HQ")
+  (take-credits state :corp)
+```
+
+### Full form/no helpers
+Without being condensed, you can see that a majority of this test is noise and padding.
+
+```Clojure
+  (play-from-hand state :runner "Modded")
+  (click-card state :runner "Botulus")
+  (click-card state :runner "Hammer")
+  (click-card state :runner "Hush")
+  (click-card state :runner "Hammer")
+  (play-from-hand state :runner "Dirty Laundry")
+  (click-prompt state :runner "HQ")
+```
+
+
+### Using `click-prompts`
+Syntax: `(click-prompts state side & prompts)` - do each prompt in sequence.
+
+```Clojure
+  (play-from-hand state :runner "Modded")
+  (click-prompts state :runner "Botulus" "Hammer" "Hush" "Hammer")
+  (play-from-hand state :runner "Dirty Laundry")
+  (click-prompt state :runner "HQ")
+```
+
+### Using `play-cards`
+Syntax: `(play-cards state side & plays)` - do each *play* in sequence.
+
+```Clojure
+  (play-cards state :runner ["Modded" "Botulus" "Hammer" "Hush" "Hammer"] ["Dirty Laundry" "HQ"])
+```
+
+In this case, a *play* is either a single card, or a card followed by a list of prompt choices.
+For example, `(play-cards state :runner ["Dirty Laundry" "HQ"])` will play dirty laundry then click on HQ.
+
