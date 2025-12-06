@@ -286,3 +286,11 @@ Syntax: `(play-cards state side & plays)` - do each *play* in sequence.
 In this case, a *play* is either a single card, or a card followed by a list of prompt choices.
 For example, `(play-cards state :runner ["Dirty Laundry" "HQ"])` will play dirty laundry then click on HQ.
 
+### Rezzing cards inline with `play-cards`
+Syntax: `(play-cards state side & plays)` - do each *play* in sequence.
+
+```Clojure
+  (play-cards state :corp ["Ice Wall" "HQ" :rezzed])
+```
+
+Ice wall is played on HQ, and then rezzed (as if clicking on the card and clicking rez). If it does not exist, or is already rezzed, then an error is thrown.
