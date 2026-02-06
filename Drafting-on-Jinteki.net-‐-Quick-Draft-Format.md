@@ -17,6 +17,25 @@ Each player has a small set of starting cards, and then takes turns picking card
 
 • Runner starts with 3x BlueBerry(tm) Diesel, 2x Sure Gamble, 1x Crypsis
 
+### QuickDraft v2 (Feb 10):
+
+Phase | Corp | Runner |
+------|------|--------|
+\-    | Info | Info   |
+1     | 3-point agenda (2x) | Non-icebreaker (3x)
+2     | 2-point agenda (4x)  | Any card (3x)
+3     | Ice (3x) | Non-icebreaker (3x)
+4     | Any card (3x) | Any card (3x)
+5     | Any card (3x) | Fracter (or alternative) (2x)
+6     | Any card (3x) | Decoder (or alternative) (2x)
+7     | Any card (3x) | Killer (or alternative) (2x)
+8     | Identity | Identity
+9     | Any card (2x) | Non-Program (2x)
+10    | Any card (2x) | Any Card (2x)
+11    | Any card (2x) | Non-Program (2x)
+12    | Any card (2x) | Any Card (2x)
+
+### QuickDraft v1
 ----------------------------------------------------
 
 • 12: Corp picks a 3-point agenda (2 copies)
